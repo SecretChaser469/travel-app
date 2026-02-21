@@ -88,3 +88,6 @@ This repository was created as a compact, educational travel planning sample. Fo
 ---
 
 If you want, I can next read `package.json` and inject exact `npm` scripts and dependency versions into this `README.md` for a one-click developer setup.
+
+**PPT LINK**
+https://docs.google.com/presentation/d/1LNIlh2omOtqT9J5Lh7vfsz61igdKmnof/edit?usp=drive_link&ouid=118242667964334682088&rtpof=true&sd=true
