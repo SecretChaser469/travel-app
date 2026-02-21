@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate AI Trip - AI Travel Planner</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/trip.css">
+    <style>
+        body {
+            padding-top: 70px;
+        }
+
+        .not-found-container {
+            text-align: center;
+            padding: 80px 20px 60px;
+            min-height: calc(100vh - 380px);
+        }
+
+        .not-found-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .not-found-container h1 {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 0.7rem;
+        }
+
+        .not-found-dest {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #4a90e2;
+            margin-bottom: 0.5rem;
+        }
+
+        .not-found-container>p {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 2rem;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn-ai-generate {
+            background: linear-gradient(135deg, #4a90e2, #764ba2);
+            color: #fff;
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+        }
+
+        .btn-ai-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(74, 144, 226, 0.5);
+        }
+
+        .btn-back {
+            background: #fff;
+            color: #2c3e50;
+            border: 2px solid #ddd;
+            padding: 0.9rem 1.8rem;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-back:hover {
+            border-color: #4a90e2;
+            color: #4a90e2;
+        }
+
+        .preset-section {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 16px;
+            max-width: 480px;
+            margin: 0 auto;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .preset-section h2 {
+            color: #2c3e50;
+            margin: 0 0 1rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }
+
+        .city-list {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .city-list a {
+            padding: 0.55rem 1.2rem;
+            background: #f0f4ff;
+            border-radius: 30px;
+            color: #4a90e2;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1.5px solid #c7d9f8;
+            transition: all 0.2s;
+        }
+
+        .city-list a:hover {
+            background: #4a90e2;
+            color: #fff;
+            border-color: #4a90e2;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-rocket"></i>
+            <span>AI Travel Planner</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="itineraries.html">Itineraries</a>
+            <a href="dashboard.html" id="dashboardLink" style="display:none;">Dashboard</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="auth-buttons"></div>
+    </nav>
+
+    <div class="not-found-container">
+        <div class="not-found-icon">🗺️</div>
+        <h1>We don't have a preset page for</h1>
+        <div class="not-found-dest" id="searchedCity">this destination</div>
+        <p>But our <strong>AI can generate a full personalized itinerary</strong> for virtually any city in the world —
+            hotels, day plans, budget estimates, and more!</p>
+
+        <div class="action-buttons">
+            <button class="btn-ai-generate" id="generateAiBtn">
+                ✨ Generate AI Trip Plan
+            </button>
+            <a href="index.html" class="btn-back">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+
+        <div class="preset-section">
+            <h2>📍 Preset City Guides</h2>
+            <div class="city-list">
+                <a href="hyderabad.html">Hyderabad</a>
+                <a href="kochi.html">Kochi</a>
+                <a href="kolkata.html">Kolkata</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-info-circle"></i> About Us</h3>
+                <p>AI Travel Planner helps you create the perfect itinerary for your next adventure.</p>
+            </div>
+            <div class="footer-section">
+                <h3><i class="fas fa-link"></i> Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="itineraries.html">Itineraries</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-section">
+                <h3><i class="fas fa-envelope"></i> Contact</h3>
+                <p>Email: support@aitravelplanner.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AI Travel Planner. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Read searched city from URL or localStorage
+        const params = new URLSearchParams(window.location.search);
+        const city = params.get('city') || sessionStorage.getItem('lastSearchedCity') || '';
+        if (city) {
+            document.getElementById('searchedCity').textContent = city.charAt(0).toUpperCase() + city.slice(1);
+        }
+
+        document.getElementById('generateAiBtn').addEventListener('click', () => {
+            if (!localStorage.getItem('userData')) {
+                window.location.href = 'login.html?redirect=index.html';
+                return;
+            }
+            // Pre-fill trip params and go to results
+            const tripParams = {
+                destination: city || 'the destination you searched',
+                days: 3,
+                budget: 'Medium',
+                interests: ['culture', 'food']
+            };
+            sessionStorage.setItem('tripParams', JSON.stringify(tripParams));
+            sessionStorage.removeItem('currentTripData');
+            window.location.href = 'trip-result.html';
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="css/common.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Travel Planner — Plan Your Perfect Trip</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/trip.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <main>
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-rocket"></i>
+                <span>AI Travel Planner</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="itineraries.html">Itineraries</a>
+                <a href="dashboard.html" id="dashboardLink" class="nav-link"
+                    style="display: none; opacity: 0; transition: opacity 0.3s ease;">Dashboard</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </nav>
+
+        <header class="hero">
+            <div class="hero-content">
+                <h1>Plan Your Dream Trip<br>with <span style="color:#93c5fd;">AI Magic ✨</span></h1>
+                <p>Enter your destination and preferences — our AI crafts a personalized itinerary, hotel picks, and
+                    travel tips in seconds.</p>
+
+                <!-- ── AI Trip Generator Form ── -->
+                <div class="trip-form-wrap">
+                    <div class="trip-form-title">
+                        <i class="fas fa-map-marked-alt"></i> Customize Your Trip
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tripDestination"><i class="fas fa-location-dot"></i> Destination</label>
+                            <input type="text" id="tripDestination" placeholder="e.g. Paris, Tokyo, Bali..."
+                                autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="tripDays"><i class="fas fa-calendar-days"></i> Number of Days</label>
+                            <select id="tripDays">
+                                <option value="1">1 Day</option>
+                                <option value="2">2 Days</option>
+                                <option value="3" selected>3 Days</option>
+                                <option value="4">4 Days</option>
+                                <option value="5">5 Days</option>
+                                <option value="6">6 Days</option>
+                                <option value="7">7 Days</option>
+                                <option value="10">10 Days</option>
+                                <option value="14">14 Days</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label><i class="fas fa-Indian-rupee-sign"></i> Budget Range</label>
+                            <div class="budget-options">
+                                <input type="radio" name="tripBudget" id="budgetLow" value="Low" class="budget-option">
+                                <label for="budgetLow" class="budget-label">💰 Low</label>
+
+                                <input type="radio" name="tripBudget" id="budgetMedium" value="Medium"
+                                    class="budget-option" checked>
+                                <label for="budgetMedium" class="budget-label">⭐ Medium</label>
+
+                                <input type="radio" name="tripBudget" id="budgetLuxury" value="Luxury"
+                                    class="budget-option">
+                                <label for="budgetLuxury" class="budget-label">💎 Luxury</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label><i class="fas fa-heart"></i> Interests (select all that apply)</label>
+                            <div class="interests-grid">
+                                <input type="checkbox" id="int-culture" value="culture" class="interest-checkbox">
+                                <label for="int-culture" class="interest-chip">🎭 Culture</label>
+
+                                <input type="checkbox" id="int-food" value="food" class="interest-checkbox" checked>
+                                <label for="int-food" class="interest-chip">🍜 Food</label>
+
+                                <input type="checkbox" id="int-adventure" value="adventure" class="interest-checkbox">
+                                <label for="int-adventure" class="interest-chip">🧗 Adventure</label>
+
+                                <input type="checkbox" id="int-nightlife" value="nightlife" class="interest-checkbox">
+                                <label for="int-nightlife" class="interest-chip">🌃 Nightlife</label>
+
+                                <input type="checkbox" id="int-shopping" value="shopping" class="interest-checkbox">
+                                <label for="int-shopping" class="interest-chip">🛍️ Shopping</label>
+
+                                <input type="checkbox" id="int-nature" value="nature" class="interest-checkbox">
+                                <label for="int-nature" class="interest-chip">🌿 Nature</label>
+
+                                <input type="checkbox" id="int-history" value="history" class="interest-checkbox">
+                                <label for="int-history" class="interest-chip">🏛️ History</label>
+
+                                <input type="checkbox" id="int-wellness" value="wellness" class="interest-checkbox">
+                                <label for="int-wellness" class="interest-chip">🧘 Wellness</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weather + Month Row -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tripWeather"><i class="fas fa-cloud-sun"></i> Weather Condition</label>
+                            <select id="tripWeather">
+                                <option value="Sunny">☀️ Sunny</option>
+                                <option value="Mixed" selected>⛅ Mixed</option>
+                                <option value="Rainy">🌧️ Rainy</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tripMonth"><i class="fas fa-calendar-alt"></i> Travel Month</label>
+                            <select id="tripMonth">
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12" selected>December</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Season badge (updates live) -->
+                    <div id="seasonBadge" class="season-badge">🌨️ Winter Season</div>
+
+
+                    <button class="btn-generate" id="generateTripBtn">
+                        <span class="btn-icon">✨</span> Generate My Trip Plan
+                    </button>
+
+                    <div class="preset-cities">
+                        Or browse preset city guides:
+                        <a href="javascript:void(0)" onclick="handlePresetCity('hyderabad')">Hyderabad</a> ·
+                        <a href="javascript:void(0)" onclick="handlePresetCity('kochi')">Kochi</a> ·
+                        <a href="javascript:void(0)" onclick="handlePresetCity('kolkata')">Kolkata</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Reviews Section -->
+        <section class="reviews-section">
+            <h2>What Our Travelers Say</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <i class="fas fa-user-circle"></i>
+                        <div class="review-info">
+                            <h4>Sarah Johnson</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Amazing experience! The AI itinerary was perfect and helped me discover hidden gems I wouldn't
+                        have found otherwise."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <i class="fas fa-user-circle"></i>
+                        <div class="review-info">
+                            <h4>Michael Chen</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Great platform for planning trips. The hotel recommendations were spot-on and saved me hours of
+                        research."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <i class="fas fa-user-circle"></i>
+                        <div class="review-info">
+                            <h4>Emma Davis</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"The best travel planning tool I've used. The AI gave me a day-wise plan that made my vacation
+                        stress-free!"</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-info-circle"></i> About Us</h3>
+                    <p>AI Travel Planner helps you create the perfect itinerary for your next adventure.</p>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-link"></i> Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="itineraries.html">Itineraries</a>
+                    <a href="about.html">About</a>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-envelope"></i> Contact</h3>
+                    <p>Email: support@aitravelplanner.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AI Travel Planner. All rights reserved.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        window.isUserLoggedIn = function () {
+            return !!localStorage.getItem('userData');
+        };
+    </script>
+    <script src="js/common.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>

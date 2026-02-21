@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="css/common.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Travel Planner</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/trip.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <main>
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-rocket"></i>
+                <span>AI Travel Planner</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="itineraries.html">Itineraries</a>
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="auth-buttons"></div>
+        </nav>
+
+        <div class="dashboard-container">
+
+            <!-- Profile -->
+            <section class="dashboard-section profile-section">
+                <h2><i class="fas fa-user-circle"></i> Profile</h2>
+                <div class="profile-info">
+                    <div class="profile-avatar"><i class="fas fa-user"></i></div>
+                    <div class="profile-details">
+                        <h3 id="userName">Loading...</h3>
+                        <p id="userEmail">Loading...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Analytics Section ── -->
+            <section class="dashboard-section analytics-section">
+                <h2><i class="fas fa-chart-bar"></i> Trip Analytics</h2>
+                <div class="analytics-grid" id="analyticsGrid">
+                    <div class="analytics-card" id="ac-total">
+                        <div class="ac-icon"><i class="fas fa-suitcase"></i></div>
+                        <div class="ac-value" id="acTotalTrips">0</div>
+                        <div class="ac-label">Trips Planned</div>
+                    </div>
+                    <div class="analytics-card" id="ac-budget">
+                        <div class="ac-icon"><i class="fas fa-rupee-sign"></i></div>
+                        <div class="ac-value" id="acAvgBudget">₹0</div>
+                        <div class="ac-label">Avg Budget</div>
+                    </div>
+                    <div class="analytics-card" id="ac-interest">
+                        <div class="ac-icon"><i class="fas fa-heart"></i></div>
+                        <div class="ac-value" id="acTopInterest">—</div>
+                        <div class="ac-label">Top Interest</div>
+                    </div>
+                    <div class="analytics-card" id="ac-dest">
+                        <div class="ac-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="ac-value" id="acTopDest">—</div>
+                        <div class="ac-label">Favourite Destination</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── AI Saved Trips + Calendar ── -->
+            <section class="dashboard-section saved-trips-section">
+                <div class="trips-calendar-layout">
+
+                    <!-- LEFT: Trips list -->
+                    <div class="trips-left-col">
+                        <div class="trips-header">
+                            <h2><i class="fas fa-suitcase-rolling"></i> My AI Trip Plans</h2>
+                            <button class="btn-plan-trip" id="openPlanTripBtn">
+                                <i class="fas fa-plus"></i> Plan a Trip
+                            </button>
+                        </div>
+                        <!-- Status Filter Tabs -->
+                        <div class="status-tabs" id="statusTabs">
+                            <button class="status-tab active" data-status="All">All</button>
+                            <button class="status-tab" data-status="Saved">Saved</button>
+                            <button class="status-tab" data-status="Upcoming">Upcoming</button>
+                            <button class="status-tab" data-status="Completed">Completed</button>
+                        </div>
+                        <div class="saved-trips-grid" id="savedTripsGrid">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Calendar -->
+                    <div class="trips-right-col">
+                        <div class="trip-calendar-panel" id="tripCalendarPanel">
+                            <div class="cal-header">
+                                <button class="cal-nav-btn" id="calPrev"><i class="fas fa-chevron-left"></i></button>
+                                <div class="cal-month-year" id="calMonthYear">February 2026</div>
+                                <button class="cal-nav-btn" id="calNext"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            <div class="cal-weekdays">
+                                <span>Sun</span><span>Mon</span><span>Tue</span>
+                                <span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                            </div>
+                            <div class="cal-grid" id="calGrid"></div>
+                            <div class="cal-legend">
+                                <span class="legend-dot green"></span><span>Upcoming</span>
+                                <span class="legend-dot blue"></span><span>Completed</span>
+                                <span class="legend-dot today"></span><span>Today</span>
+                            </div>
+                            <!-- Trip tooltip on hover -->
+                            <div class="cal-tooltip" id="calTooltip"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Bucket List -->
+            <section class="dashboard-section bucket-list-section">
+                <h2><i class="fas fa-list"></i> Bucket List Places</h2>
+                <div class="bucket-list-container">
+                    <div class="add-place">
+                        <input type="text" id="newPlace" placeholder="Add a new place...">
+                        <button id="addPlaceBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                    <ul id="bucketList" class="bucket-list"></ul>
+                </div>
+            </section>
+
+            <!-- Budget -->
+            <section class="dashboard-section budget-section">
+                <h2><i class="fas fa-wallet"></i> Travel Budget</h2>
+                <div class="budget-container">
+                    <div class="budget-form">
+                        <div class="budget-input-group">
+                            <input type="number" id="budgetAmount" placeholder="Set your budget...">
+                            <button id="setBudgetBtn" class="btn btn-primary">Set Budget</button>
+                        </div>
+                        <div class="budget-input-group">
+                            <input type="number" id="spentInput" placeholder="Add spent amount...">
+                            <button id="addSpentBtn" class="btn btn-primary">Add Spent</button>
+                        </div>
+                    </div>
+                    <div class="budget-display">
+                        <div class="budget-item">
+                            <span>Total Budget:</span>
+                            <span id="totalBudget">₹0</span>
+                        </div>
+                        <div class="budget-item">
+                            <span>Spent:</span>
+                            <span id="spentAmount">₹0</span>
+                        </div>
+                        <div class="budget-item">
+                            <span>Remaining:</span>
+                            <span id="remainingAmount">₹0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notes -->
+            <section class="dashboard-section notes-section">
+                <h2><i class="fas fa-sticky-note"></i> Travel Notes</h2>
+                <div class="notes-container">
+                    <div class="add-note">
+                        <textarea id="newNote" placeholder="Add a new note..."></textarea>
+                        <button id="addNoteBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Note
+                        </button>
+                    </div>
+                    <div id="notesList" class="notes-list"></div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ── Plan Trip Modal ── -->
+        <div class="modal-overlay" id="planTripModal" style="display:none;">
+            <div class="plan-trip-modal-panel">
+                <div class="ptm-header">
+                    <h2><i class="fas fa-calendar-plus"></i> Plan a New Trip</h2>
+                    <button class="modal-close" id="closePlanTripModal"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="ptm-body">
+                    <div class="ptm-row">
+                        <div class="ptm-field">
+                            <label><i class="fas fa-map-marker-alt"></i> Destination</label>
+                            <input type="text" id="ptmDestination" placeholder="e.g. Goa, Rajasthan…">
+                        </div>
+                    </div>
+                    <div class="ptm-row two">
+                        <div class="ptm-field">
+                            <label><i class="fas fa-calendar-day"></i> Start Date</label>
+                            <input type="date" id="ptmStartDate">
+                        </div>
+                        <div class="ptm-field">
+                            <label><i class="fas fa-moon"></i> Number of Days</label>
+                            <input type="number" id="ptmDays" min="1" max="30" value="3" placeholder="Days">
+                        </div>
+                    </div>
+                    <div class="ptm-row">
+                        <div class="ptm-field">
+                            <label><i class="fas fa-wallet"></i> Budget Level</label>
+                            <div class="ptm-budget-chips">
+                                <input type="radio" name="ptmBudget" id="ptmBudgetLow" value="Low">
+                                <label for="ptmBudgetLow" class="ptm-chip">💰 Low</label>
+                                <input type="radio" name="ptmBudget" id="ptmBudgetMed" value="Medium" checked>
+                                <label for="ptmBudgetMed" class="ptm-chip active">⭐ Medium</label>
+                                <input type="radio" name="ptmBudget" id="ptmBudgetLux" value="Luxury">
+                                <label for="ptmBudgetLux" class="ptm-chip">💎 Luxury</label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Visual date preview -->
+                    <div class="ptm-date-preview" id="ptmDatePreview"></div>
+                    <div class="ptm-actions">
+                        <button class="btn btn-outline" id="cancelPlanTripBtn">Cancel</button>
+                        <button class="btn btn-primary" id="confirmPlanTripBtn">
+                            <i class="fas fa-rocket"></i> Schedule &amp; Generate
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trip Viewer Modal -->
+        <div class="trip-modal-overlay" id="tripModalOverlay">
+            <div class="trip-modal">
+                <button class="trip-modal-close" id="tripModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div id="tripModalContent"></div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-info-circle"></i> About Us</h3>
+                    <p>AI Travel Planner helps you create the perfect itinerary for your next adventure.</p>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-link"></i> Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="itineraries.html">Itineraries</a>
+                    <a href="about.html">About</a>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-envelope"></i> Contact</h3>
+                    <p>Email: support@aitravelplanner.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AI Travel Planner. All rights reserved.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="js/common.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/gemini.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/tripCalendar.js"></script>
+</body>
+
+</html>

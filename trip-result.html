@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Plan - AI Travel Planner</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/trip.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            padding-top: 70px;
+            background: var(--bg-main, #f5f6fa);
+        }
+
+        #tripResults {
+            display: none;
+        }
+
+        #errorSection {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-rocket"></i>
+            <span>AI Travel Planner</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="itineraries.html">Itineraries</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="nav-right">
+            <button id="darkModeToggle" class="dark-toggle" title="Toggle dark mode"><i
+                    class="fas fa-moon"></i></button>
+            <button class="fav-modal-btn" onclick="showFavoritesModal()" title="Saved Hotels">
+                <i class="fas fa-heart"></i> Saved Hotels
+            </button>
+        </div>
+    </nav>
+
+    <!-- ── Loading Overlay ── -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-plane">✈️</div>
+        <!-- Progress bar -->
+        <div class="progress-bar-wrap">
+            <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="genProgressBar"></div>
+            </div>
+            <span class="progress-label">Crafting your perfect trip…</span>
+        </div>
+        <div class="loading-quote-wrap">
+            <p id="loadingQuote" class="loading-quote"></p>
+        </div>
+        <div class="loading-tips">Our AI is researching hotels, attractions &amp; local experiences tailored just for
+            you.</div>
+    </div>
+
+    <!-- ── Error Section ── -->
+    <div class="trip-results-page" id="errorSection">
+        <div style="text-align:center; padding: 5rem 2rem;">
+            <i class="fas fa-exclamation-triangle"
+                style="font-size:4rem; color:#e74c3c; display:block; margin-bottom:1rem;"></i>
+            <h2 style="margin-bottom:0.5rem;">Oops! Something went wrong</h2>
+            <p id="errorMessage" style="color:#666; margin-bottom:1.5rem;"></p>
+            <a href="index.html" class="btn-trip-action"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </div>
+
+    <!-- ── Trip Results ── -->
+    <div class="trip-results-page" id="tripResults">
+
+        <!-- Header -->
+        <div class="trip-header-section">
+            <div class="trip-header-left">
+                <h1 id="tripDestinationTitle">Your Trip</h1>
+                <div class="trip-meta-badges">
+                    <span class="best-area-badge"><i class="fas fa-map-marker-alt"></i> <span
+                            id="bestArea"></span></span>
+                    <span class="weather-badge"><i class="fas fa-cloud-sun"></i> <span id="weatherLabel"></span></span>
+                </div>
+            </div>
+            <div class="trip-action-buttons">
+                <button class="btn-trip-action save-btn" id="saveTripBtn"><i class="fas fa-save"></i> Save</button>
+                <button class="btn-trip-action" id="regenTripBtn"><i class="fas fa-sync-alt"></i> Regenerate</button>
+                <button class="btn-trip-action" id="downloadJsonBtn"><i class="fas fa-download"></i> JSON</button>
+                <button class="btn-trip-action" id="exportPdfBtn"><i class="fas fa-print"></i> Print</button>
+                <button class="btn-trip-action" id="backHomeBtn"><i class="fas fa-home"></i> New Trip</button>
+            </div>
+        </div>
+
+        <!-- ── Budget Breakdown ── -->
+        <h2 class="result-section-title"><i class="fas fa-wallet"></i> Budget Breakdown (INR)</h2>
+        <div id="budgetBreakdown" class="budget-breakdown-wrap"></div>
+
+        <!-- ── Hotels ── -->
+        <h2 class="result-section-title"><i class="fas fa-hotel"></i> Recommended Hotels</h2>
+        <div class="hotels-grid" id="hotelsGrid"></div>
+
+        <!-- ── Itinerary ── -->
+        <h2 class="result-section-title"><i class="fas fa-route"></i> Day-wise Itinerary</h2>
+        <div class="itinerary-timeline" id="itineraryTimeline"></div>
+
+        <!-- ── Tips ── -->
+        <h2 class="result-section-title"><i class="fas fa-lightbulb"></i> Travel Tips</h2>
+        <div class="tips-grid">
+            <div class="tip-card transport">
+                <h3><i class="fas fa-bus"></i> Local Transport</h3>
+                <p id="transportTips"></p>
+            </div>
+            <div class="tip-card safety">
+                <h3><i class="fas fa-shield-alt"></i> Safety Tips</h3>
+                <p id="safetyTips"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-info-circle"></i> About Us</h3>
+                <p>AI Travel Planner helps you create the perfect itinerary for your next adventure.</p>
+            </div>
+            <div class="footer-section">
+                <h3><i class="fas fa-link"></i> Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="itineraries.html">Itineraries</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-section">
+                <h3><i class="fas fa-envelope"></i> Contact</h3>
+                <p>Email: support@aitravelplanner.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AI Travel Planner. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/gemini.js"></script>
+    <script src="js/tripGenerator.js"></script>
+</body>
+
+</html>
