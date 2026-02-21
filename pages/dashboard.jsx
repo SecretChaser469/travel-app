@@ -5,7 +5,7 @@ import ThemeToggle from '../components/ThemeToggle'
 import { useTheme } from '../context/ThemeContext'
 import AccentPicker from '../components/AccentPicker'
 import { motion } from 'framer-motion'
-import { motion } from 'framer-motion'
+
 
 export default function Dashboard(){
   const { theme } = useTheme()
